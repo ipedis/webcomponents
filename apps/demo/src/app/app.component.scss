@@ -9,6 +9,10 @@ body {
   overflow-y: auto;
   display: flex;
   flex-direction: row;
+  // At least the height of the screen, so a short page keeps its footer at
+  // the bottom (dvh: the visible height on mobile, toolbars excluded).
+  min-height: 100vh;
+  min-height: 100dvh;
 }
 
 .container {
@@ -22,9 +26,10 @@ body {
 .main {
   overflow-y: auto;
   overflow-x: hidden;
+  display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: 70px;
+  // Space kept between the page and the footer, even on long pages.
+  gap: 4rem;
   width: 100%;
   padding: 0 40px;
 
@@ -32,6 +37,11 @@ body {
     display: flex;
     flex-direction: column;
     gap: 60px;
+  }
+
+  // Pushed to the bottom of the screen when the page is shorter.
+  .footer {
+    margin-top: auto;
   }
 }
 
@@ -81,14 +91,14 @@ body {
         margin: 0;
         width: 100%;
         height: 100%;
-        justify-content: space-between;
+        gap: 2.5rem;
         .main-wrapper {
           width: 100%;
           margin: 70px 0 0 0;
           gap: 30px;
         }
         .footer {
-          margin: 0 10px;
+          margin: auto 10px 0;
         }
       }
     }
