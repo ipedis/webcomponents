@@ -10,7 +10,7 @@ import {
   toPublicAppConfig,
   type ServerConfig,
 } from './server/config';
-import { designSystemRedirects, healthcheck } from './server/routes';
+import { healthcheck } from './server/routes';
 import { cspNonce, securityHeaders } from './server/security';
 import { readBuiltBasePath, staticAssets } from './server/static-assets';
 
@@ -23,19 +23,15 @@ export function app(
   const browserDistFolder = resolve(serverDistFolder, '../browser');
   const basePath = readBuiltBasePath(browserDistFolder);
 
-  // Order matters: the nonce must exist before the CSP header is built, and
-  // the external redirects must run before the Angular engine.
+  // Order matters: the nonce must exist before the CSP header is built.
   server.use(cspNonce());
   server.use(securityHeaders(config));
   server.use(compression());
   server.use(healthcheck());
   // Without a build (`ng serve`), Vite serves the files and strips the base
-  // path, so neither the static files nor the redirects apply.
+  // path, so the static files do not apply.
   if (basePath !== null) {
     server.use(staticAssets(browserDistFolder, basePath));
-    if (config.homeRedirect) {
-      server.use(designSystemRedirects(basePath, config.designSystemUrl));
-    }
   }
   server.use(angularHandler(createAngularEngine(), toPublicAppConfig(config)));
 

@@ -1,0 +1,141 @@
+@use '../../../assets/styles/theme/ipedis';
+
+// Ipedis brand 2026: beige background, night blue text, Urbanist, colour
+// blocks in the order yellow, mauve, light blue.
+:host {
+  @include ipedis.tokens;
+  display: block;
+}
+
+.home {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+  padding: clamp(1.5rem, 5vw, 4rem);
+  border-radius: var(--ip-rayon);
+  background-color: var(--ip-fond);
+  color: var(--ip-texte);
+  font-family: var(--ip-police);
+  font-size: var(--ip-corps);
+  line-height: 1.5;
+}
+
+.kicker {
+  display: inline-block;
+  margin: 0;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  background-color: var(--ip-jaune);
+  color: var(--ip-bleu-nuit);
+  font-size: var(--ip-petit);
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+h1 {
+  margin: 1rem 0 0;
+  font-size: clamp(2rem, 3vw + 1rem, 3.5rem);
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+.intro {
+  max-width: 40rem;
+  margin: 1rem 0 2rem;
+  font-size: 1.125rem;
+}
+
+.cta {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border: 2px solid var(--ip-bleu-nuit);
+  border-radius: 999px;
+  background-color: var(--ip-bleu-nuit);
+  color: var(--ip-beige);
+  font-weight: 600;
+  text-decoration: none;
+
+  &:hover {
+    background-color: var(--ip-beige);
+    color: var(--ip-bleu-nuit);
+  }
+}
+
+h2 {
+  margin: 0 0 1rem;
+  font-size: 1.5rem;
+  font-weight: 700;
+}
+
+.demos {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+
+  li:nth-child(3n + 1) {
+    --bloc: var(--ip-bloc-1);
+  }
+  li:nth-child(3n + 2) {
+    --bloc: var(--ip-bloc-2);
+  }
+  li:nth-child(3n) {
+    --bloc: var(--ip-bloc-3);
+  }
+}
+
+.demo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  box-sizing: border-box;
+  height: 100%;
+  padding: 1rem 1.25rem;
+  border: 1px solid transparent;
+  border-left: 6px solid var(--bloc);
+  border-radius: var(--ip-rayon);
+  background-color: var(--ip-beige-fonce);
+  color: var(--ip-bleu-nuit);
+  text-decoration: none;
+
+  // Night blue on yellow, mauve or light blue: validated pairs.
+  &:hover {
+    background-color: var(--bloc);
+
+    .name {
+      text-decoration: underline;
+    }
+  }
+}
+
+.name {
+  font-weight: 600;
+}
+
+.path {
+  font-size: var(--ip-petit);
+}
+
+.cta:focus-visible,
+.demo:focus-visible {
+  outline: 3px solid var(--ip-bleu-nuit);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .cta,
+  .demo {
+    transition:
+      background-color 0.15s ease,
+      color 0.15s ease;
+  }
+}
+
+// High contrast mode: the background colours disappear, keep the cards visible.
+@media (forced-colors: active) {
+  .demo {
+    border-color: CanvasText;
+  }
+}

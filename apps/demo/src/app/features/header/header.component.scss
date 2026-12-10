@@ -67,14 +67,18 @@ header {
   position: sticky;
   font-family: 'Mulish-regular';
   gap: 32px;
+  // Charte 2026: never distorted, 90 px wide at least.
   .logo {
+    display: block;
     width: 122px;
-    position: relative;
-    height: 46px;
-    overflow: hidden;
+    height: auto;
     flex-shrink: 0;
   }
   .title-link {
+    // Same height and bottom margin as the "Back" link, so the logo is centred
+    // on its line instead of sitting at the top of the header.
+    align-self: stretch;
+    padding-bottom: rem(10);
     display: flex;
     flex-direction: row;
     justify-content: center;

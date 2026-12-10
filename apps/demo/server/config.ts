@@ -8,7 +8,7 @@ import {
  *
  * Every default is the current production value, so a deployment that sets
  * nothing behaves exactly as before. Invalid values stop the server at
- * startup instead of producing a broken CSP or redirect at runtime.
+ * startup instead of producing a broken CSP or link at runtime.
  *
  * Server-only settings would be added to this type; toPublicAppConfig()
  * keeps them out of the HTML. The path prefix is not a setting: it is read
@@ -27,7 +27,6 @@ export const DEFAULT_SERVER_CONFIG: ServerConfig = DEFAULT_APP_CONFIG;
 export function toPublicAppConfig(config: ServerConfig): PublicAppConfig {
   return {
     designSystemUrl: config.designSystemUrl,
-    homeRedirect: config.homeRedirect,
     matomo: {
       enabled: config.matomo.enabled,
       url: config.matomo.url,
@@ -44,7 +43,6 @@ export function loadServerConfig(env: Env = process.env): ServerConfig {
       'DESIGN_SYSTEM_URL',
       defaults.designSystemUrl,
     ),
-    homeRedirect: readBoolean(env, 'HOME_REDIRECT', defaults.homeRedirect),
     matomo: {
       enabled: readBoolean(env, 'MATOMO_ENABLED', defaults.matomo.enabled),
       url: readUrl(env, 'MATOMO_URL', defaults.matomo.url),

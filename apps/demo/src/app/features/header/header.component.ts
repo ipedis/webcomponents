@@ -1,4 +1,3 @@
-import { LocationStrategy } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
@@ -34,7 +33,6 @@ export class HeaderComponent {
   private readonly translocoService = inject(TranslocoService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  private readonly locationStrategy = inject(LocationStrategy);
   private readonly config = inject(APP_CONFIG);
 
   // A signal, so the OnPush view refreshes when a navigation updates it.
@@ -49,18 +47,8 @@ export class HeaderComponent {
       .subscribe(() => this.back.set(this.resolveBackButton()));
   }
 
-  /**
-   * Locally (HOME_REDIRECT=false), the demo pages go back to the list of
-   * demos. Otherwise, and on the list itself, back to the design system.
-   */
+  /** Every page, the home page included, goes back to the design system. */
   private resolveBackButton(): BackButton {
-    if (!this.config.homeRedirect && !this.isHomePage()) {
-      return {
-        href: this.locationStrategy.prepareExternalUrl(`/${this.activeLang}`),
-        ariaKey: 'common.label.backToDemosAria',
-      };
-    }
-
     return {
       href: this.designSystemLink(),
       ariaKey: 'common.label.backAria',
@@ -77,14 +65,6 @@ export class HeaderComponent {
 
     const path = backlink[this.activeLang];
     return path ? this.config.designSystemUrl + path : '/';
-  }
-
-  /**
-   * The list of demos, flagged by its route (`home` data). Counting URL
-   * segments would also match single-segment pages such as `/not-found`.
-   */
-  private isHomePage(): boolean {
-    return this.getDeepestChild(this.route).snapshot.data['home'] === true;
   }
 
   get activeLang(): string {

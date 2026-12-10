@@ -15,7 +15,7 @@ const DESIGN_SYSTEM_URL = 'https://staging-design.example.com';
 describe('HeaderComponent back link', () => {
   let fixture: ComponentFixture<HeaderComponent>;
 
-  function setUp(lang = 'fr', homeRedirect = true): void {
+  function setUp(lang = 'fr'): void {
     TestBed.configureTestingModule({
       imports: [
         HeaderComponent,
@@ -43,7 +43,7 @@ describe('HeaderComponent back link', () => {
             data: { backlink: { fr: '/composants-web/' } },
           },
           { path: ':lang/no-backlink', component: DummyComponent },
-          { path: ':lang', component: DummyComponent, data: { home: true } },
+          { path: ':lang', component: DummyComponent },
         ]),
         { provide: APP_BASE_HREF, useValue: '/webcomponents/' },
         {
@@ -51,7 +51,6 @@ describe('HeaderComponent back link', () => {
           useValue: {
             ...DEFAULT_APP_CONFIG,
             designSystemUrl: DESIGN_SYSTEM_URL,
-            homeRedirect,
           },
         },
       ],
@@ -103,32 +102,10 @@ describe('HeaderComponent back link', () => {
     );
   });
 
-  describe('without the home redirect (local testing)', () => {
-    it('goes back to the list of demos from a demo page', async () => {
-      setUp('en', false);
-      expect(await backLinkAfterNavigatingTo('/en/tooltip')).toBe(
-        '/webcomponents/en',
-      );
-      expect(fixture.componentInstance.back().ariaKey).toBe(
-        'common.label.backToDemosAria',
-      );
-    });
-
-    it('goes back to the list of demos from the not-found page', async () => {
-      setUp('fr', false);
-      expect(await backLinkAfterNavigatingTo('/not-found')).toBe(
-        '/webcomponents/fr',
-      );
-    });
-
-    it('keeps the design system link on the list of demos', async () => {
-      setUp('fr', false);
-      expect(await backLinkAfterNavigatingTo('/fr')).toBe(
-        `${DESIGN_SYSTEM_URL}/composants-web/`,
-      );
-      expect(fixture.componentInstance.back().ariaKey).toBe(
-        'common.label.backAria',
-      );
-    });
+  it('points to the web components index from the home page', async () => {
+    setUp();
+    expect(await backLinkAfterNavigatingTo('/fr')).toBe(
+      `${DESIGN_SYSTEM_URL}/composants-web/`,
+    );
   });
 });

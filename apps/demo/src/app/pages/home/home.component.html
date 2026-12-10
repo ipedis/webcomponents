@@ -1,0 +1,26 @@
+<div class="home">
+  <section class="hero" aria-labelledby="home-heading">
+    <p class="kicker">{{ 'pages.home.kicker' | transloco }}</p>
+    <h1 id="home-heading">{{ 'pages.home.heading' | transloco }}</h1>
+    <p class="intro">{{ 'pages.home.intro' | transloco }}</p>
+    <a
+      class="cta"
+      [href]="designSystemUrl + ('pages.home.designSystemPath' | transloco)"
+      >{{ 'pages.home.designSystemLink' | transloco }}</a
+    >
+  </section>
+
+  <section aria-labelledby="home-demos">
+    <h2 id="home-demos">{{ 'pages.home.demos' | transloco }}</h2>
+    <ul class="demos">
+      @for (link of links; track link.path) {
+        <li>
+          <a class="demo" [routerLink]="link.path">
+            <span class="name">{{ pageName(link.titleKey | transloco) }}</span>
+            <span class="path">/{{ link.path }}</span>
+          </a>
+        </li>
+      }
+    </ul>
+  </section>
+</div>

@@ -3,7 +3,6 @@
     "label": {
       "back": "Back",
       "backAria": "Return to the website of the design system Ipedis",
-      "backToDemosAria": "Back to the list of demos",
       "ipedisAria": "Go to Ipedis Website- New window",
       "languageSwitcher": "See the website in French",
       "newWindow": "Opens in a new window",
@@ -13,10 +12,14 @@
   },
   "pages": {
     "home": {
-      "title": "Component demos | A11Y Design System",
-      "description": "List of the Ipedis accessible web component demos.",
-      "heading": "Component demos",
-      "intro": "This home page is for local testing. In production, this address redirects to the design system."
+      "title": "Accessible web components | A11Y Design System",
+      "description": "Demos of the Ipedis accessible web components, in Stencil and Angular, compliant with RGAA and WCAG 2.2.",
+      "kicker": "A11Y Design System",
+      "heading": "Accessible web components",
+      "intro": "Stencil components and their Angular wrappers, keyboard accessible and compatible with screen readers. Try each demo, then read its documentation on the Ipedis design system.",
+      "designSystemLink": "Read the design system documentation",
+      "designSystemPath": "/en/web-components/",
+      "demos": "Demos"
     },
     "accordion": {
       "title": "Accessible Accordion Demo | A11Y Design System",
