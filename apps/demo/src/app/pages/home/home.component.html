@@ -12,7 +12,8 @@
 
   <section aria-labelledby="home-demos">
     <h2 id="home-demos">{{ 'pages.home.demos' | transloco }}</h2>
-    <ul class="demos">
+    <!-- role="list": Safari drops the list semantics once the bullets are removed. -->
+    <ul class="demos" role="list">
       @for (link of links; track link.path) {
         <li>
           <a class="demo" [routerLink]="link.path">
