@@ -8,10 +8,14 @@ export interface DemoLink {
   titleKey: string;
 }
 
+/** Folder of the demo previews, one `<path>.webp` per demo link. */
+export const PREVIEWS_FOLDER = 'assets/images/previews';
+
 /**
  * One link per demo page, read from the `:lang` children of the router
  * config so the list never drifts from the routes. French aliases share the
  * title of their English route and are left out, so every link text is unique.
+ * Routes flagged `hideOnHome` show the same page as other routes.
  */
 export function demoLinks(routes: Route[]): DemoLink[] {
   const pages = routes.find((route) => route.path === ':lang')?.children ?? [];
@@ -19,7 +23,7 @@ export function demoLinks(routes: Route[]): DemoLink[] {
   const links: DemoLink[] = [];
   for (const { path, data } of pages) {
     const titleKey = data?.['title'] as string | undefined;
-    if (!path || !titleKey || seen.has(titleKey)) {
+    if (!path || !titleKey || data?.['hideOnHome'] || seen.has(titleKey)) {
       continue;
     }
     seen.add(titleKey);
@@ -28,15 +32,21 @@ export function demoLinks(routes: Route[]): DemoLink[] {
   return links;
 }
 
-/** "Démo Infobulle | A11Y Design System" becomes "Démo Infobulle". */
-function pageName(title: string): string {
-  return title.split('|')[0].trim();
+/**
+ * Name of a demo on its card: "Démo Infobulle | A11Y Design System" becomes
+ * "Infobulle", "Accessible Tooltip Demo | A11Y Design System" becomes
+ * "Accessible Tooltip".
+ */
+export function pageName(title: string): string {
+  return title
+    .split('|')[0]
+    .trim()
+    .replace(/^démo\s+|\s+demo$/i, '');
 }
 
 // Home page of the demos: a short presentation, a link to the design system
-// and the list of demos. Some pages share a translated title ("toggle" and
-// "simple-toggle"), so each link also shows its path to keep every link text
-// unique.
+// and the list of demos, each with a preview captured by
+// tools/capture-demo-previews.mjs.
 @Component({
   selector: 'app-home',
   standalone: true,
@@ -49,4 +59,5 @@ export class HomeComponent {
   protected readonly links = demoLinks(inject(Router).config);
   protected readonly designSystemUrl = inject(APP_CONFIG).designSystemUrl;
   protected readonly pageName = pageName;
+  protected readonly previewsFolder = PREVIEWS_FOLDER;
 }

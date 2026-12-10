@@ -2,7 +2,7 @@ import { test, expect } from '@playwright/test';
 
 test.describe('Home Page', () => {
   test('shows the home page instead of redirecting', async ({ page }) => {
-    await page.goto('/fr');
+    await page.goto('fr');
 
     await expect(page).toHaveURL(/\/fr$/);
     await expect(page).toHaveTitle(/Composants web accessibles/);
@@ -11,7 +11,7 @@ test.describe('Home Page', () => {
   });
 
   test('links to the design system documentation', async ({ page }) => {
-    await page.goto('/en');
+    await page.goto('en');
 
     await expect(
       page.getByRole('link', { name: 'Read the design system documentation' }),
@@ -19,17 +19,25 @@ test.describe('Home Page', () => {
   });
 
   test('lists the demos and opens one', async ({ page }) => {
-    await page.goto('/fr');
+    await page.goto('fr');
 
     const demos = page.locator('.demos a');
     expect(await demos.count()).toBeGreaterThan(10);
+    // Every card shows a loaded preview.
+    for (const preview of await page.locator('.demos img').all()) {
+      await preview.scrollIntoViewIfNeeded();
+      await expect(preview).toHaveJSProperty('complete', true);
+      expect(
+        await preview.evaluate((img: HTMLImageElement) => img.naturalWidth),
+      ).toBeGreaterThan(0);
+    }
 
-    await page.getByRole('link', { name: /\/accordion$/ }).click();
+    await page.locator('.demos a[href$="/accordion"]').click();
     await expect(page).toHaveURL(/\/fr\/accordion$/);
   });
 
   test('shows the Ipedis logo', async ({ page }) => {
-    await page.goto('/fr');
+    await page.goto('fr');
 
     await expect(page.getByRole('img', { name: 'Ipedis' })).toHaveAttribute(
       'src',

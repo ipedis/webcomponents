@@ -16,8 +16,15 @@
       @for (link of links; track link.path) {
         <li>
           <a class="demo" [routerLink]="link.path">
+            <img
+              class="preview"
+              [src]="previewsFolder + '/' + link.path + '.webp'"
+              alt=""
+              width="640"
+              height="400"
+              loading="lazy"
+            />
             <span class="name">{{ pageName(link.titleKey | transloco) }}</span>
-            <span class="path">/{{ link.path }}</span>
           </a>
         </li>
       }

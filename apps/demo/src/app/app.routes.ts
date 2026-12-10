@@ -19,6 +19,8 @@ const childRoutes: Route[] = [
     loadChildren: () =>
       import('./pages/tooltip/tooltip.routing').then((m) => m.tooltipRoutes),
     data: {
+      // Same page as its variant routes below: listed once on the home page.
+      hideOnHome: true,
       title: 'pages.tooltip.title',
       description: 'pages.tooltip.description',
       backlink: {
@@ -107,6 +109,8 @@ const childRoutes: Route[] = [
     loadChildren: () =>
       import('./pages/toggle/toggle.routing').then((m) => m.toggleRoues),
     data: {
+      // Same page as its variant routes below: listed once on the home page.
+      hideOnHome: true,
       title: 'pages.toggle.title',
       description: 'pages.toggle.description',
       backlink: {
@@ -242,6 +246,8 @@ const childRoutes: Route[] = [
     loadChildren: () =>
       import('./pages/checkbox/checkbox.routing').then((m) => m.checkboxRoutes),
     data: {
+      // Same page as its variant routes below: listed once on the home page.
+      hideOnHome: true,
       title: 'pages.checkbox.title',
       description: 'pages.checkbox.description',
       backlink: {
@@ -316,6 +322,8 @@ const childRoutes: Route[] = [
     loadChildren: () =>
       import('./pages/login/login.routing').then((m) => m.loginRoutes),
     data: {
+      // Same page as its variant routes below: listed once on the home page.
+      hideOnHome: true,
       title: 'pages.login.title',
       description: 'pages.login.description',
       backlink: {
