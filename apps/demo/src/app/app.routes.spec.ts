@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+import { join } from 'node:path';
 import { TestBed } from '@angular/core/testing';
 import { provideRouter } from '@angular/router';
 import { RouterTestingHarness } from '@angular/router/testing';
@@ -29,4 +31,26 @@ describe('language root route', () => {
   it.each(['/fr', '/en'])('shows the home page at %s', async (url) => {
     expect(await componentAt(url)).toBeInstanceOf(HomeComponent);
   });
+});
+
+describe('home route', () => {
+  const home = appRoutes
+    .find((route) => route.path === ':lang')
+    ?.children?.find((route) => route.path === '');
+
+  // The "Back" link and the documentation button lead to the same index.
+  it.each(['fr', 'en'])(
+    'links back to the %s index of the design system',
+    (lang) => {
+      const i18n = JSON.parse(
+        readFileSync(
+          join(__dirname, `../../public/assets/i18n/${lang}.json`),
+          'utf8',
+        ),
+      );
+      expect(home?.data?.['backlink'][lang]).toBe(
+        i18n.pages.home.designSystemPath,
+      );
+    },
+  );
 });
