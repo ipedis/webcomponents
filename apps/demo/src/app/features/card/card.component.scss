@@ -1,4 +1,5 @@
 @use '../../../assets/styles/index.scss' as *;
+@use '../../../assets/styles/theme/ipedis';
 
 a {
   text-decoration: none;
@@ -13,7 +14,7 @@ a {
   color: $cardTextColor;
   width: rem(250);
   box-shadow: 0 0 rem(12) 0 fade(darken($darkColor, 100), 20);
-  border-radius: rem(15);
+  border-radius: ipedis.$rayon;
   border: 2px solid $cardBackgroundColor;
   will-change: transform;
   transition: transform $transition-in-out;

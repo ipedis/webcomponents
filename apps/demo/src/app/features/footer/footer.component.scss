@@ -1,9 +1,9 @@
+@use '../../../assets/styles/theme/ipedis';
 footer {
   background: rgba(255, 255, 255, 1);
   border: 1px solid rgba(32, 114, 183, 0.1);
   box-shadow: 0px 0px 8px 0px rgba(32, 114, 183, 0.1);
-  border-top-left-radius: 20px;
-  border-top-right-radius: 20px;
+  border-radius: ipedis.$rayon ipedis.$rayon 0 0;
 }
 ul {
   list-style: none;

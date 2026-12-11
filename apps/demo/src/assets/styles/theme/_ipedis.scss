@@ -12,6 +12,11 @@
     :host { @include ipedis.tokens; }
 */
 
+// Corners of the brand kit: 8 px for blocks, panels, header and footer;
+// fully rounded for buttons and tags.
+$rayon: 8px;
+$rayon-pilule: 999px;
+
 @mixin tokens {
   --ip-bleu-nuit: #001730;
   --ip-jaune: #ffcc02;
@@ -30,5 +35,5 @@
   --ip-police: 'Urbanist', 'Segoe UI', Arial, sans-serif;
   --ip-corps: 1rem; // 16 px minimum on screen
   --ip-petit: 0.875rem; // 14 px floor: captions, secondary text
-  --ip-rayon: 8px;
+  --ip-rayon: #{$rayon};
 }

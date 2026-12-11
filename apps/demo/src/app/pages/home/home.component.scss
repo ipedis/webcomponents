@@ -24,7 +24,7 @@
   display: inline-block;
   margin: 0;
   padding: 0.25rem 0.75rem;
-  border-radius: 4px;
+  border-radius: ipedis.$rayon;
   background-color: var(--ip-jaune);
   color: var(--ip-bleu-nuit);
   font-size: var(--ip-petit);
@@ -49,7 +49,7 @@ h1 {
   display: inline-block;
   padding: 0.75rem 1.5rem;
   border: 2px solid var(--ip-bleu-nuit);
-  border-radius: 999px;
+  border-radius: ipedis.$rayon-pilule;
   background-color: var(--ip-bleu-nuit);
   color: var(--ip-beige);
   font-weight: 600;
@@ -117,7 +117,7 @@ h2 {
   aspect-ratio: 16 / 10;
   object-fit: cover;
   object-position: top center;
-  border-radius: 4px;
+  border-radius: ipedis.$rayon;
 }
 
 .name {
