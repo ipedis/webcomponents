@@ -1,14 +1,16 @@
 <nav [attr.aria-label]="'skiplink.aria-label' | transloco">
   <ul>
-    <li>
-      <a
-        href="#overview"
-        class="skip-link"
-        (click)="skipToTargetId($event, 'overview')"
-      >
-        {{ 'skiplink.menu' | transloco }}</a
-      >
-    </li>
+    @if (hasMenu()) {
+      <li>
+        <a
+          href="#demo-links"
+          class="skip-link"
+          (click)="skipToTargetId($event, 'demo-links')"
+        >
+          {{ 'skiplink.menu' | transloco }}</a
+        >
+      </li>
+    }
     <li>
       <a
         href="#mainContent"

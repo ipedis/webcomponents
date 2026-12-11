@@ -13,6 +13,7 @@ import {
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { filter } from 'rxjs/operators';
 import { APP_CONFIG } from '../../core/config/app-config.providers';
+import { deepestChild, isHomePage } from '../../core/routing/home-page';
 
 /** Path of the page on the design system site, per language (route data). */
 export type Backlink = Record<string, string>;
@@ -58,13 +59,13 @@ export class HeaderComponent {
   }
 
   private resolveLinks(): DemoLinks | null {
-    const deepest = this.getDeepestChild(this.route);
-    if (this.isHomePage(deepest)) {
+    if (isHomePage(this.route)) {
       return null;
     }
 
     const lang = this.activeLang;
-    const backlink = deepest.snapshot.data['backlink'] as Backlink | undefined;
+    const backlink = deepestChild(this.route).snapshot.data['backlink'] as
+      Backlink | undefined;
     const page = backlink?.[lang];
     return {
       home: ['/', lang],
@@ -75,14 +76,6 @@ export class HeaderComponent {
         ? 'common.label.componentDocs'
         : 'common.label.webComponentsDocs',
     };
-  }
-
-  /** The empty child of `:lang`, as declared in app.routes.ts. */
-  private isHomePage(route: ActivatedRoute): boolean {
-    return (
-      route.routeConfig?.path === '' &&
-      route.parent?.routeConfig?.path === ':lang'
-    );
   }
 
   get activeLang(): string {
@@ -98,12 +91,5 @@ export class HeaderComponent {
     const currentUrl = this.router.url;
     const newUrl = currentUrl.replace(/^\/(fr|en)/, `/${newLang}`);
     this.router.navigateByUrl(newUrl);
-  }
-
-  private getDeepestChild(route: ActivatedRoute): ActivatedRoute {
-    while (route.firstChild) {
-      route = route.firstChild;
-    }
-    return route;
   }
 }
