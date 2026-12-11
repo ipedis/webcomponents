@@ -11,11 +11,6 @@ const childRoutes: Route[] = [
     data: {
       title: 'pages.home.title',
       description: 'pages.home.description',
-      // Same index as the documentation button of the page, per language.
-      backlink: {
-        fr: '/composants-web/',
-        en: '/en/web-components/',
-      },
     },
   },
   // Tooltip

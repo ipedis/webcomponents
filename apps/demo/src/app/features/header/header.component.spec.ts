@@ -12,7 +12,7 @@ class DummyComponent {}
 
 const DESIGN_SYSTEM_URL = 'https://staging-design.example.com';
 
-describe('HeaderComponent back link', () => {
+describe('HeaderComponent demo links', () => {
   let fixture: ComponentFixture<HeaderComponent>;
 
   function setUp(lang = 'fr'): void {
@@ -43,7 +43,10 @@ describe('HeaderComponent back link', () => {
             data: { backlink: { fr: '/composants-web/' } },
           },
           { path: ':lang/no-backlink', component: DummyComponent },
-          { path: ':lang', component: DummyComponent },
+          {
+            path: ':lang',
+            children: [{ path: '', component: DummyComponent }],
+          },
         ]),
         { provide: APP_BASE_HREF, useValue: '/webcomponents/' },
         {
@@ -59,13 +62,17 @@ describe('HeaderComponent back link', () => {
     fixture = TestBed.createComponent(HeaderComponent);
   }
 
-  /** Navigates, then reads the link as rendered (the view is OnPush). */
-  async function backLinkAfterNavigatingTo(url: string): Promise<string> {
+  /** Navigates, then reads the links as rendered (the view is OnPush). */
+  async function navigateTo(url: string): Promise<HTMLAnchorElement[]> {
     await TestBed.inject(Router).navigateByUrl(url);
     fixture.detectChanges();
-    const link: HTMLAnchorElement =
-      fixture.nativeElement.querySelector('.back-wrapper a');
-    return link.getAttribute('href') ?? '';
+    return Array.from(fixture.nativeElement.querySelectorAll('.demo-links a'));
+  }
+
+  /** Target of the documentation link after navigating to `url`. */
+  async function backLinkAfterNavigatingTo(url: string): Promise<string> {
+    const links = await navigateTo(url);
+    return links[1]?.getAttribute('href') ?? '';
   }
 
   it('points to the French page of the design system', async () => {
@@ -89,9 +96,11 @@ describe('HeaderComponent back link', () => {
     );
   });
 
-  it('falls back to the app root when the language has no backlink', async () => {
+  it('falls back to the index of the language without its backlink', async () => {
     setUp('en');
-    expect(await backLinkAfterNavigatingTo('/en/fr-only')).toBe('/');
+    expect(await backLinkAfterNavigatingTo('/en/fr-only')).toBe(
+      `${DESIGN_SYSTEM_URL}/en/web-components/`,
+    );
   });
 
   it('updates the rendered link on each navigation', async () => {
@@ -102,10 +111,22 @@ describe('HeaderComponent back link', () => {
     );
   });
 
-  it('points to the web components index from the home page', async () => {
+  it('links a demo page to the home page in its language', async () => {
+    setUp('en');
+    const [home] = await navigateTo('/en/tooltip');
+    expect(home.getAttribute('href')).toBe('/webcomponents/en');
+  });
+
+  it('names the documentation link after what it opens', async () => {
     setUp();
-    expect(await backLinkAfterNavigatingTo('/fr')).toBe(
-      `${DESIGN_SYSTEM_URL}/composants-web/`,
-    );
+    const [, page] = await navigateTo('/fr/tooltip');
+    expect(page.textContent?.trim()).toBe('common.label.componentDocs');
+    const [, index] = await navigateTo('/fr/no-backlink');
+    expect(index.textContent?.trim()).toBe('common.label.webComponentsDocs');
+  });
+
+  it('shows no demo links on the home page', async () => {
+    setUp();
+    expect(await navigateTo('/fr')).toHaveLength(0);
   });
 });

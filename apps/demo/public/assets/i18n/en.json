@@ -1,8 +1,10 @@
 {
   "common": {
     "label": {
-      "back": "Back",
-      "backAria": "Back to the Ipedis design system website",
+      "allDemos": "All demos",
+      "componentDocs": "Component documentation",
+      "webComponentsDocs": "Web components documentation",
+      "demoLinks": "Demo links",
       "ipedisAria": "Go to Ipedis Website- New window",
       "languageSwitcher": "See the website in French",
       "newWindow": "Opens in a new window",

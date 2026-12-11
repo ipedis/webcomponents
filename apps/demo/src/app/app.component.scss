@@ -104,3 +104,11 @@ body {
     }
   }
 }
+
+// Narrow phones: the demo links of the header wrap on four lines, so the
+// page starts lower to stay clear of the fixed header.
+@media (max-width: 400px) {
+  .main-content .container .main .main-wrapper {
+    margin-top: 90px;
+  }
+}
