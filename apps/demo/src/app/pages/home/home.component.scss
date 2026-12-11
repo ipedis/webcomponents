@@ -2,8 +2,9 @@
 
 // Same design language as ipedis.com, within the Ipedis brand 2026: a night
 // blue hero with a yellow highlight, small tags with a pictogram above the
-// titles, colour bands and colour blocks in the order yellow, mauve, light
-// blue. No italics nor capitals in running text, for dyslexic readers.
+// titles and colour bands. White cards with a colour edge in the order
+// yellow, mauve, light blue. No italics nor capitals in running text, for
+// dyslexic readers.
 :host {
   @include ipedis.tokens;
   display: block;
@@ -213,9 +214,8 @@ h2 {
   }
 }
 
-// Colour block, as the service cards of ipedis.com. Night blue text on
-// yellow, mauve or light blue, and beige on night blue on hover: validated
-// pairs.
+// White card with a colour edge, as the approach cards of ipedis.com. Night
+// blue on the card colour on hover: validated pair.
 .demo {
   display: flex;
   flex-direction: column;
@@ -224,14 +224,14 @@ h2 {
   height: 100%;
   padding: 0.75rem 0.75rem 1.25rem;
   border: 1px solid rgb(0 23 48 / 12%);
+  border-top: 8px solid var(--bloc);
   border-radius: ipedis.$rayon;
-  background-color: var(--bloc);
+  background-color: #fff;
   color: var(--ip-bleu-nuit);
   text-decoration: none;
 
   &:hover {
-    background-color: var(--ip-bleu-nuit);
-    color: var(--ip-beige);
+    background-color: var(--bloc);
 
     .name {
       text-decoration: underline;
