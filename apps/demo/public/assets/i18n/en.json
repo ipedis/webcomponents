@@ -18,10 +18,14 @@
       "description": "Demos of the Ipedis accessible web components, in Stencil and Angular, compliant with RGAA and WCAG 2.2.",
       "kicker": "A11Y Design System",
       "heading": "Accessible web components",
-      "intro": "Stencil components and their Angular wrappers, keyboard accessible and compatible with screen readers. Try each demo, then read its documentation on the Ipedis design system.",
+      "headingMark": "Accessible",
+      "tagline": "Stencil and Angular, built for RGAA and WCAG 2.2",
+      "intro": "Components that work with a keyboard and with screen readers, ready to use in your projects. Each demo links to its documentation on the Ipedis design system.",
       "designSystemLink": "Read the design system documentation",
       "designSystemPath": "/en/web-components/",
-      "demos": "Demos"
+      "demos": "Demos",
+      "demosTitleStrong": "Try each component",
+      "demosTitleRest": "on a real page"
     },
     "accordion": {
       "title": "Accessible Accordion Demo | A11Y Design System",

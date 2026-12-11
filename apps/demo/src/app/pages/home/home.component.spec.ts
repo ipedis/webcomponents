@@ -2,7 +2,12 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { Route } from '@angular/router';
 import { appRoutes } from '../../app.routes';
-import { PREVIEWS_FOLDER, demoLinks, pageName } from './home.component';
+import {
+  PREVIEWS_FOLDER,
+  demoLinks,
+  highlight,
+  pageName,
+} from './home.component';
 
 describe('demoLinks', () => {
   const page = (path: string, title?: string): Route => ({
@@ -57,5 +62,28 @@ describe('pageName', () => {
     ['Démonstration', 'Démonstration'],
   ])('turns %j into %j', (title, name) => {
     expect(pageName(title)).toBe(name);
+  });
+});
+
+describe('highlight', () => {
+  it('splits the title around the highlighted words', () => {
+    expect(highlight('Composants web accessibles', 'accessibles')).toEqual({
+      before: 'Composants web ',
+      mark: 'accessibles',
+      after: '',
+    });
+    expect(highlight('Accessible web components', 'Accessible')).toEqual({
+      before: '',
+      mark: 'Accessible',
+      after: ' web components',
+    });
+  });
+
+  it('keeps the title whole when the words are missing', () => {
+    expect(highlight('Accessible web components', 'accessibles')).toEqual({
+      before: 'Accessible web components',
+      mark: '',
+      after: '',
+    });
   });
 });
