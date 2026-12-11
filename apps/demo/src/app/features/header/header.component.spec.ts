@@ -44,6 +44,13 @@ describe('HeaderComponent demo links', () => {
           },
           { path: ':lang/no-backlink', component: DummyComponent },
           {
+            path: ':lang/index-backlink',
+            component: DummyComponent,
+            data: {
+              backlink: { fr: '/composants-web/', en: '/en/web-components/' },
+            },
+          },
+          {
             path: ':lang',
             children: [{ path: '', component: DummyComponent }],
           },
@@ -123,6 +130,10 @@ describe('HeaderComponent demo links', () => {
     expect(page.textContent?.trim()).toBe('common.label.componentDocs');
     const [, index] = await navigateTo('/fr/no-backlink');
     expect(index.textContent?.trim()).toBe('common.label.webComponentsDocs');
+    const [, declaredIndex] = await navigateTo('/fr/index-backlink');
+    expect(declaredIndex.textContent?.trim()).toBe(
+      'common.label.webComponentsDocs',
+    );
   });
 
   it('shows no demo links on the home page', async () => {

@@ -66,15 +66,16 @@ export class HeaderComponent {
     const lang = this.activeLang;
     const backlink = deepestChild(this.route).snapshot.data['backlink'] as
       Backlink | undefined;
-    const page = backlink?.[lang];
+    const index = DOCS_INDEX_PATH[lang] ?? DOCS_INDEX_PATH['fr'];
+    const path = backlink?.[lang] ?? index;
     return {
       home: ['/', lang],
-      docsHref:
-        this.config.designSystemUrl +
-        (page ?? DOCS_INDEX_PATH[lang] ?? DOCS_INDEX_PATH['fr']),
-      docsKey: page
-        ? 'common.label.componentDocs'
-        : 'common.label.webComponentsDocs',
+      docsHref: this.config.designSystemUrl + path,
+      // Some routes declare the index itself as their backlink.
+      docsKey:
+        path === index
+          ? 'common.label.webComponentsDocs'
+          : 'common.label.componentDocs',
     };
   }
 
