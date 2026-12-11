@@ -1,3 +1,5 @@
+@use '../assets/styles/theme/breakpoints' as *;
+
 body {
   font-family: 'Mulish-light';
   width: 100%;
@@ -45,20 +47,20 @@ body {
   }
 }
 
-@media (max-width: 1497px) {
+@media (max-width: $ps-breakpoint-wide-desktop) {
   .main-wrapper {
     margin: 0 20px;
     gap: 40px;
   }
 }
 
-@media (max-width: 1200px) {
+@media (max-width: $ps-breakpoint-large-desktop) {
   .main-wrapper {
     padding: 0;
   }
 }
 
-@media (max-width: 885px) {
+@media (max-width: $ps-breakpoint-stacked-layout) {
   .main-content {
     min-height: 100vh;
 
@@ -107,7 +109,7 @@ body {
 
 // Narrow phones: the demo links of the header wrap on four lines, so the
 // page starts lower to stay clear of the fixed header.
-@media (max-width: 400px) {
+@media (max-width: $ps-breakpoint-small-mobile) {
   .main-content .container .main .main-wrapper {
     margin-top: 90px;
   }

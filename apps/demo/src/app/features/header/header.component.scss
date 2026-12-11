@@ -103,7 +103,7 @@ header {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: $ps-breakpoint-portrait-tablet) {
   header {
     height: auto;
   }
