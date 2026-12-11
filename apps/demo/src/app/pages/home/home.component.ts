@@ -12,7 +12,7 @@ export interface DemoLink {
 export const PREVIEWS_FOLDER = 'assets/images/previews';
 
 /** Demos shown in the hero, as the product screenshots of ipedis.com. */
-export const HERO_PREVIEWS = ['login-email', 'tab-panel', 'simple-toggle'];
+export const HERO_PREVIEWS = ['login-email', 'checkbox-list', 'table'];
 
 /**
  * One link per demo page, read from the `:lang` children of the router
