@@ -1,17 +1,27 @@
 <header role="banner">
   <div class="wrapper">
     <div id="lp-content" class="head">
-      <div class="back-wrapper">
-        <a [href]="back().href" [attr.aria-label]="back().ariaKey | transloco">
-          <img
-            src="assets/images/back-arrow.png"
-            alt=""
-            width="40"
-            height="40"
-          />
-          <span>{{ 'common.label.back' | transloco }}</span>
-        </a>
-      </div>
+      @if (links(); as links) {
+        <nav
+          id="demo-links"
+          tabindex="-1"
+          class="demo-links"
+          [attr.aria-label]="'common.label.demoLinks' | transloco"
+        >
+          <a [routerLink]="links.home">
+            <img
+              src="assets/images/back-arrow.png"
+              alt=""
+              width="40"
+              height="40"
+            />
+            <span>{{ 'common.label.allDemos' | transloco }}</span>
+          </a>
+          <a class="docs" [href]="links.docsHref">{{
+            links.docsKey | transloco
+          }}</a>
+        </nav>
+      }
 
       <a
         class="title-link"
@@ -22,10 +32,10 @@
       >
         <img
           class="logo"
-          src="assets/logo/logoIpedis.png"
-          alt="Logo Ipedis"
-          width="121"
-          height="44"
+          src="assets/logo/logo-ipedis-typo-bleue.svg"
+          alt="Ipedis"
+          width="122"
+          height="30"
         />
       </a>
     </div>

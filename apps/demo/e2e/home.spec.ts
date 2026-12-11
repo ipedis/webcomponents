@@ -1,28 +1,47 @@
 import { test, expect } from '@playwright/test';
 
 test.describe('Home Page', () => {
-  test('should load the home page', async ({ page }) => {
-    await page.goto('/');
-    
-    // Wait for page to load
-    await page.waitForLoadState('networkidle');
-    
-    // Check that the page title is correct (it's "Accueil" in French)
-    await expect(page).toHaveTitle(/Accueil|Home|Ipedis/);
-    
-    // Check that any heading is visible
-    await expect(page.locator('h1, h2').first()).toBeVisible();
+  test('shows the home page instead of redirecting', async ({ page }) => {
+    await page.goto('fr');
+
+    await expect(page).toHaveURL(/\/fr$/);
+    await expect(page).toHaveTitle(/Composants web accessibles/);
+    await expect(page.locator('h1')).toHaveCount(1);
+    await expect(page.locator('h1')).toHaveText('Composants web accessibles');
   });
 
-  test('should have navigation links', async ({ page }) => {
-    await page.goto('/');
-    
-    // Wait for page to load
-    await page.waitForLoadState('networkidle');
-    
-    // Check that there are some navigation links
-    const links = page.locator('a[href]');
-    const linkCount = await links.count();
-    expect(linkCount).toBeGreaterThan(0);
+  test('links to the design system documentation', async ({ page }) => {
+    await page.goto('en');
+
+    await expect(
+      page.getByRole('link', { name: 'Read the design system documentation' }),
+    ).toHaveAttribute('href', /\/en\/web-components\/$/);
+  });
+
+  test('lists the demos and opens one', async ({ page }) => {
+    await page.goto('fr');
+
+    const demos = page.locator('.demos a');
+    expect(await demos.count()).toBeGreaterThan(10);
+    // Every card shows a loaded preview.
+    for (const preview of await page.locator('.demos img').all()) {
+      await preview.scrollIntoViewIfNeeded();
+      await expect(preview).toHaveJSProperty('complete', true);
+      expect(
+        await preview.evaluate((img: HTMLImageElement) => img.naturalWidth),
+      ).toBeGreaterThan(0);
+    }
+
+    await page.locator('.demos a[href$="/accordion"]').click();
+    await expect(page).toHaveURL(/\/fr\/accordion$/);
+  });
+
+  test('shows the Ipedis logo', async ({ page }) => {
+    await page.goto('fr');
+
+    await expect(page.getByRole('img', { name: 'Ipedis' })).toHaveAttribute(
+      'src',
+      /logo-ipedis-typo-bleue\.svg$/,
+    );
   });
 });

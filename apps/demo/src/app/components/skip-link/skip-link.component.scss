@@ -6,9 +6,9 @@ ul {
     position: absolute;
     top: -40px;
     left: 0;
-    // TODO: change to a variable later
-    background: #0e9980;
-    color: white;
+    // Ipedis brand 2026: beige on night blue, validated pair (17.6:1).
+    background: #001730;
+    color: #fffded;
     text-decoration: none;
     padding: 8px 15px;
     z-index: 2000;
@@ -17,8 +17,8 @@ ul {
 
     &:focus {
       top: 0;
-      border: none;
-      outline: none;
+      outline: 3px solid #ffcc02;
+      outline-offset: -3px;
     }
   }
 }

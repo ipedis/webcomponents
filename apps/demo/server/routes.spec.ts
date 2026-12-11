@@ -2,40 +2,27 @@
  * @jest-environment node
  */
 import express from 'express';
-import { designSystemRedirects } from './routes';
+import { healthcheck } from './routes';
 import { request } from './test-server';
 
-const DESIGN_SYSTEM_URL = 'https://staging-design.example.com';
-
-describe('designSystemRedirects', () => {
-  function app(basePath: string): express.Express {
+describe('healthcheck', () => {
+  function app(): express.Express {
     const server = express();
-    server.use(designSystemRedirects(basePath, DESIGN_SYSTEM_URL));
+    server.use(healthcheck());
     server.use((_req, res) => {
       res.status(204).end();
     });
     return server;
   }
 
-  it.each(['/webcomponents', '/webcomponents/fr', '/webcomponents/en'])(
-    'sends %s to the design system',
-    async (path) => {
-      const response = await request(app('/webcomponents'), path);
-      expect(response.status).toBe(302);
-      expect(response.headers.get('location')).toBe(DESIGN_SYSTEM_URL);
-    },
-  );
-
-  it('redirects the root when the app is served at the root', async () => {
-    const response = await request(app(''), '/');
-    expect(response.headers.get('location')).toBe(DESIGN_SYSTEM_URL);
+  it('answers the liveness probe', async () => {
+    const response = await request(app(), '/_infra/healthcheck');
+    expect(response.status).toBe(200);
+    expect(await response.text()).toBe('ok');
   });
 
-  it('lets the demo pages through', async () => {
-    const response = await request(
-      app('/webcomponents'),
-      '/webcomponents/fr/tooltip',
-    );
+  it('lets the other routes through', async () => {
+    const response = await request(app(), '/webcomponents/fr');
     expect(response.status).toBe(204);
   });
 });

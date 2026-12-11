@@ -12,10 +12,10 @@ class DummyComponent {}
 
 const DESIGN_SYSTEM_URL = 'https://staging-design.example.com';
 
-describe('HeaderComponent back link', () => {
+describe('HeaderComponent demo links', () => {
   let fixture: ComponentFixture<HeaderComponent>;
 
-  function setUp(lang = 'fr', homeRedirect = true): void {
+  function setUp(lang = 'fr'): void {
     TestBed.configureTestingModule({
       imports: [
         HeaderComponent,
@@ -43,7 +43,17 @@ describe('HeaderComponent back link', () => {
             data: { backlink: { fr: '/composants-web/' } },
           },
           { path: ':lang/no-backlink', component: DummyComponent },
-          { path: ':lang', component: DummyComponent, data: { home: true } },
+          {
+            path: ':lang/index-backlink',
+            component: DummyComponent,
+            data: {
+              backlink: { fr: '/composants-web/', en: '/en/web-components/' },
+            },
+          },
+          {
+            path: ':lang',
+            children: [{ path: '', component: DummyComponent }],
+          },
         ]),
         { provide: APP_BASE_HREF, useValue: '/webcomponents/' },
         {
@@ -51,7 +61,6 @@ describe('HeaderComponent back link', () => {
           useValue: {
             ...DEFAULT_APP_CONFIG,
             designSystemUrl: DESIGN_SYSTEM_URL,
-            homeRedirect,
           },
         },
       ],
@@ -60,13 +69,17 @@ describe('HeaderComponent back link', () => {
     fixture = TestBed.createComponent(HeaderComponent);
   }
 
-  /** Navigates, then reads the link as rendered (the view is OnPush). */
-  async function backLinkAfterNavigatingTo(url: string): Promise<string> {
+  /** Navigates, then reads the links as rendered (the view is OnPush). */
+  async function navigateTo(url: string): Promise<HTMLAnchorElement[]> {
     await TestBed.inject(Router).navigateByUrl(url);
     fixture.detectChanges();
-    const link: HTMLAnchorElement =
-      fixture.nativeElement.querySelector('.back-wrapper a');
-    return link.getAttribute('href') ?? '';
+    return Array.from(fixture.nativeElement.querySelectorAll('.demo-links a'));
+  }
+
+  /** Target of the documentation link after navigating to `url`. */
+  async function backLinkAfterNavigatingTo(url: string): Promise<string> {
+    const links = await navigateTo(url);
+    return links[1]?.getAttribute('href') ?? '';
   }
 
   it('points to the French page of the design system', async () => {
@@ -90,9 +103,11 @@ describe('HeaderComponent back link', () => {
     );
   });
 
-  it('falls back to the app root when the language has no backlink', async () => {
+  it('falls back to the index of the language without its backlink', async () => {
     setUp('en');
-    expect(await backLinkAfterNavigatingTo('/en/fr-only')).toBe('/');
+    expect(await backLinkAfterNavigatingTo('/en/fr-only')).toBe(
+      `${DESIGN_SYSTEM_URL}/en/web-components/`,
+    );
   });
 
   it('updates the rendered link on each navigation', async () => {
@@ -103,32 +118,26 @@ describe('HeaderComponent back link', () => {
     );
   });
 
-  describe('without the home redirect (local testing)', () => {
-    it('goes back to the list of demos from a demo page', async () => {
-      setUp('en', false);
-      expect(await backLinkAfterNavigatingTo('/en/tooltip')).toBe(
-        '/webcomponents/en',
-      );
-      expect(fixture.componentInstance.back().ariaKey).toBe(
-        'common.label.backToDemosAria',
-      );
-    });
+  it('links a demo page to the home page in its language', async () => {
+    setUp('en');
+    const [home] = await navigateTo('/en/tooltip');
+    expect(home.getAttribute('href')).toBe('/webcomponents/en');
+  });
 
-    it('goes back to the list of demos from the not-found page', async () => {
-      setUp('fr', false);
-      expect(await backLinkAfterNavigatingTo('/not-found')).toBe(
-        '/webcomponents/fr',
-      );
-    });
+  it('names the documentation link after what it opens', async () => {
+    setUp();
+    const [, page] = await navigateTo('/fr/tooltip');
+    expect(page.textContent?.trim()).toBe('common.label.componentDocs');
+    const [, index] = await navigateTo('/fr/no-backlink');
+    expect(index.textContent?.trim()).toBe('common.label.webComponentsDocs');
+    const [, declaredIndex] = await navigateTo('/fr/index-backlink');
+    expect(declaredIndex.textContent?.trim()).toBe(
+      'common.label.webComponentsDocs',
+    );
+  });
 
-    it('keeps the design system link on the list of demos', async () => {
-      setUp('fr', false);
-      expect(await backLinkAfterNavigatingTo('/fr')).toBe(
-        `${DESIGN_SYSTEM_URL}/composants-web/`,
-      );
-      expect(fixture.componentInstance.back().ariaKey).toBe(
-        'common.label.backAria',
-      );
-    });
+  it('shows no demo links on the home page', async () => {
+    setUp();
+    expect(await navigateTo('/fr')).toHaveLength(0);
   });
 });

@@ -1,5 +1,6 @@
 @use '../utilities' as *;
 @use '../theme/colors' as *;
+@use '../theme/ipedis';
 
 .modal-content {
   width: 100%;
@@ -120,7 +121,7 @@ pre {
   background-color: #1e1e1e;
   color: $lightColor;
   padding: 10px;
-  border-radius: 5px;
+  border-radius: ipedis.$rayon;
   overflow-x: auto;
   margin: 0;
 }

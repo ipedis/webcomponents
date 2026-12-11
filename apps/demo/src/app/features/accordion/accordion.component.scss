@@ -1,6 +1,7 @@
+@use '../../../assets/styles/theme/ipedis';
 .accordion {
   color: #2e3243;
-  border-radius: 8px;
+  border-radius: ipedis.$rayon;
   border: 1px solid #efefef;
   box-shadow: 0px 0px 8px 0px rgba(0, 0, 0, 0.05);
   margin-bottom: 25px;

@@ -1,0 +1,39 @@
+/*______________________________________________________________________
+  ----------------------- IPEDIS BRAND (2026) --------------------------
+  ______________________________________________________________________
+
+  Tokens of the Ipedis brand guidelines 2026, taken from the brand kit
+  (ipedis.css). Text only ever uses the validated pairs: night blue on
+  yellow, light blue, mauve, beige or dark beige, and the reverse. Yellow is
+  never used for text on a light background. Colour blocks follow the order
+  yellow, mauve, light blue. No letter spacing.
+
+  Include `tokens` on the host of a component, then use the variables:
+    :host { @include ipedis.tokens; }
+*/
+
+// Corners of the brand kit: 8 px for blocks, panels, header and footer;
+// fully rounded for buttons and tags.
+$rayon: 8px;
+$rayon-pilule: 999px;
+
+@mixin tokens {
+  --ip-bleu-nuit: #001730;
+  --ip-jaune: #ffcc02;
+  --ip-bleu-clair: #b9e9ff;
+  --ip-mauve: #e6d4ff;
+  --ip-beige: #fffded;
+  --ip-beige-fonce: #f5f1d8;
+
+  --ip-fond: var(--ip-beige);
+  --ip-texte: var(--ip-bleu-nuit);
+  --ip-bloc-1: var(--ip-jaune);
+  --ip-bloc-2: var(--ip-mauve);
+  --ip-bloc-3: var(--ip-bleu-clair);
+
+  // Urbanist is self-hosted (styles.scss): the CSP only allows 'self' fonts.
+  --ip-police: 'Urbanist', 'Segoe UI', Arial, sans-serif;
+  --ip-corps: 1rem; // 16 px minimum on screen
+  --ip-petit: 0.875rem; // 14 px floor: captions, secondary text
+  --ip-rayon: #{$rayon};
+}

@@ -1,11 +1,12 @@
 {
   "common": {
     "label": {
-      "back": "Retour",
-      "backAria": "Retour sur le site du design system Ipedis",
-      "backToDemosAria": "Retour à la liste des démos",
+      "allDemos": "Toutes les démos",
+      "componentDocs": "Documentation du composant",
+      "webComponentsDocs": "Documentation des composants web",
+      "demoLinks": "Liens de la démo",
       "ipedisAria": "Aller sur le site web d’Ipedis - Nouvel onglet",
-      "languageSwitcher": "Voir le site en anglais",
+      "languageSwitcher": "Voir le site en anglais (EN)",
       "newWindow": "Ouvre dans un nouvel onglet",
       "copyCode": "Copier le code"
     },
@@ -13,10 +14,18 @@
   },
   "pages": {
     "home": {
-      "title": "Démos des composants | A11Y Design System",
-      "description": "Liste des démos des composants web accessibles Ipedis.",
-      "heading": "Démos des composants",
-      "intro": "Cette page d'accueil sert aux tests en local. En production, cette adresse redirige vers le design system."
+      "title": "Composants web accessibles | A11Y Design System",
+      "description": "Démos des composants web accessibles Ipedis, en Stencil et Angular, conformes RGAA et WCAG 2.2.",
+      "kicker": "A11Y Design System",
+      "heading": "Composants web accessibles",
+      "headingMark": "accessibles",
+      "tagline": "Stencil et Angular, pensés pour le RGAA et les WCAG 2.2",
+      "intro": "Des composants navigables au clavier et compatibles avec les lecteurs d'écran, prêts à intégrer dans vos projets. Chaque démo renvoie vers sa documentation sur le design system Ipedis.",
+      "designSystemLink": "Voir la documentation du design system",
+      "designSystemPath": "/composants-web/",
+      "demos": "Démos",
+      "demosTitleStrong": "Testez chaque composant",
+      "demosTitleRest": "en conditions réelles"
     },
     "accordion": {
       "title": "Démo Accordéon | A11Y Design System ",

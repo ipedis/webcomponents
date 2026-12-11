@@ -1,4 +1,5 @@
 @use '../../../assets/styles/index.scss' as *;
+@use '../../../assets/styles/theme/ipedis';
 header {
   width: 100%;
   position: fixed;
@@ -11,7 +12,7 @@ header {
 }
 .wrapper {
   border: 0.5px solid #eff7ff;
-  border-radius: 0px 0px 20px 20px;
+  border-radius: 0 0 ipedis.$rayon ipedis.$rayon;
   box-shadow: 0px 0px 8px 0px rgba(32, 114, 183, 0.1);
   background-color: #eff7ff;
   display: flex;
@@ -25,7 +26,7 @@ header {
   button {
     padding: 8px 14px;
     border: #1967a9 1px solid;
-    border-radius: 30px;
+    border-radius: ipedis.$rayon-pilule;
     gap: 8px;
     height: 40px;
 
@@ -45,7 +46,11 @@ header {
   }
 }
 
-.back-wrapper {
+.demo-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  column-gap: rem(24);
   margin-bottom: rem(10);
   a {
     display: flex;
@@ -53,8 +58,16 @@ header {
     text-decoration: none;
     font-family: 'Mulish-regular';
     font-size: 20px;
-    gap: 10;
     color: #132c54;
+    &:hover span {
+      text-decoration: underline;
+    }
+  }
+  // No icon: the underline marks it as a link.
+  .docs {
+    font-size: 18px;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
   }
 }
 .head {
@@ -67,14 +80,18 @@ header {
   position: sticky;
   font-family: 'Mulish-regular';
   gap: 32px;
+  // Charte 2026: never distorted, 90 px wide at least.
   .logo {
+    display: block;
     width: 122px;
-    position: relative;
-    height: 46px;
-    overflow: hidden;
+    height: auto;
     flex-shrink: 0;
   }
   .title-link {
+    // Same height and bottom margin as the demo links, so the logo is centred
+    // on its line instead of sitting at the top of the header.
+    align-self: stretch;
+    padding-bottom: rem(10);
     display: flex;
     flex-direction: row;
     justify-content: center;
@@ -86,7 +103,7 @@ header {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: $ps-breakpoint-portrait-tablet) {
   header {
     height: auto;
   }
@@ -96,9 +113,22 @@ header {
       display: none;
     }
   }
-  .back-wrapper {
+  // One link per line, compact, so the fixed header stays short.
+  .demo-links {
+    flex-direction: column;
+    align-items: flex-start;
+    row-gap: rem(4);
+    margin: rem(8) 0;
     a {
-      font-size: 18px;
+      font-size: 16px;
+      gap: rem(4);
+    }
+    img {
+      width: 24px;
+      height: 24px;
+    }
+    .docs {
+      font-size: 16px;
     }
   }
   .wrapper {

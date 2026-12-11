@@ -1,31 +1,43 @@
-import { LocationStrategy } from '@angular/common';
 import {
   ChangeDetectionStrategy,
   Component,
   inject,
   signal,
 } from '@angular/core';
-import { Router, ActivatedRoute, NavigationEnd } from '@angular/router';
+import {
+  ActivatedRoute,
+  NavigationEnd,
+  Router,
+  RouterLink,
+} from '@angular/router';
 import { TranslocoPipe, TranslocoService } from '@jsverse/transloco';
 import { filter } from 'rxjs/operators';
 import { APP_CONFIG } from '../../core/config/app-config.providers';
+import { deepestChild, isHomePage } from '../../core/routing/home-page';
 
 /** Path of the page on the design system site, per language (route data). */
 export type Backlink = Record<string, string>;
 
-/** Used when the route declares no backlink: the web components index. */
-const DEFAULT_BACKLINK_PATH = '/composants-web/';
+/** Used when the route declares no page for the language: the index. */
+const DOCS_INDEX_PATH: Backlink = {
+  fr: '/composants-web/',
+  en: '/en/web-components/',
+};
 
-/** Target and accessible label (translation key) of the "Back" link. */
-export interface BackButton {
-  href: string;
-  ariaKey: string;
+/** Links shown in the header of a demo page. */
+export interface DemoLinks {
+  /** Router link to the home page, in the active language. */
+  home: string[];
+  /** Documentation of the demo on the design system. */
+  docsHref: string;
+  /** Visible text of the documentation link (translation key). */
+  docsKey: string;
 }
 
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [TranslocoPipe],
+  imports: [RouterLink, TranslocoPipe],
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.scss'],
   changeDetection: ChangeDetectionStrategy.OnPush,
@@ -34,57 +46,37 @@ export class HeaderComponent {
   private readonly translocoService = inject(TranslocoService);
   private readonly router = inject(Router);
   private readonly route = inject(ActivatedRoute);
-  private readonly locationStrategy = inject(LocationStrategy);
   private readonly config = inject(APP_CONFIG);
 
   // A signal, so the OnPush view refreshes when a navigation updates it.
-  readonly back = signal<BackButton>({
-    href: '/',
-    ariaKey: 'common.label.backAria',
-  });
+  // Null on the home page, which already links to the demos and the docs.
+  readonly links = signal<DemoLinks | null>(null);
 
   constructor() {
     this.router.events
       .pipe(filter((event) => event instanceof NavigationEnd))
-      .subscribe(() => this.back.set(this.resolveBackButton()));
+      .subscribe(() => this.links.set(this.resolveLinks()));
   }
 
-  /**
-   * Locally (HOME_REDIRECT=false), the demo pages go back to the list of
-   * demos. Otherwise, and on the list itself, back to the design system.
-   */
-  private resolveBackButton(): BackButton {
-    if (!this.config.homeRedirect && !this.isHomePage()) {
-      return {
-        href: this.locationStrategy.prepareExternalUrl(`/${this.activeLang}`),
-        ariaKey: 'common.label.backToDemosAria',
-      };
+  private resolveLinks(): DemoLinks | null {
+    if (isHomePage(this.route)) {
+      return null;
     }
 
+    const lang = this.activeLang;
+    const backlink = deepestChild(this.route).snapshot.data['backlink'] as
+      Backlink | undefined;
+    const index = DOCS_INDEX_PATH[lang] ?? DOCS_INDEX_PATH['fr'];
+    const path = backlink?.[lang] ?? index;
     return {
-      href: this.designSystemLink(),
-      ariaKey: 'common.label.backAria',
+      home: ['/', lang],
+      docsHref: this.config.designSystemUrl + path,
+      // Some routes declare the index itself as their backlink.
+      docsKey:
+        path === index
+          ? 'common.label.webComponentsDocs'
+          : 'common.label.componentDocs',
     };
-  }
-
-  /** Page of the design system declared by the route (`backlink` data). */
-  private designSystemLink(): string {
-    const { data } = this.getDeepestChild(this.route).snapshot;
-    const backlink = data['backlink'] as Backlink | undefined;
-    if (!backlink) {
-      return this.config.designSystemUrl + DEFAULT_BACKLINK_PATH;
-    }
-
-    const path = backlink[this.activeLang];
-    return path ? this.config.designSystemUrl + path : '/';
-  }
-
-  /**
-   * The list of demos, flagged by its route (`home` data). Counting URL
-   * segments would also match single-segment pages such as `/not-found`.
-   */
-  private isHomePage(): boolean {
-    return this.getDeepestChild(this.route).snapshot.data['home'] === true;
   }
 
   get activeLang(): string {
@@ -100,12 +92,5 @@ export class HeaderComponent {
     const currentUrl = this.router.url;
     const newUrl = currentUrl.replace(/^\/(fr|en)/, `/${newLang}`);
     this.router.navigateByUrl(newUrl);
-  }
-
-  private getDeepestChild(route: ActivatedRoute): ActivatedRoute {
-    while (route.firstChild) {
-      route = route.firstChild;
-    }
-    return route;
   }
 }

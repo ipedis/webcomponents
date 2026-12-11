@@ -5,6 +5,13 @@ $ps-breakpoint-mobile: 767px;
 $ps-breakpoint-mobile-landscape: 992px;
 $ps-breakpoint-desktop: $ps-breakpoint-tablet + 1;
 
+// Layout breakpoints of the app shell and the home page.
+$ps-breakpoint-small-mobile: 400px; // narrow phones: the header wraps more
+$ps-breakpoint-portrait-tablet: 768px; // compact header
+$ps-breakpoint-stacked-layout: 885px; // page and footer stack
+$ps-breakpoint-hero: 1100px; // hero in two columns, with the previews
+$ps-breakpoint-wide-desktop: 1497px; // side margins of the page
+
 $ps-mobile: 'only screen and (max-width: #{$ps-breakpoint-mobile}) and (orientation: portrait), only screen and (max-width: #{$ps-breakpoint-mobile-landscape}) and (orientation: landscape)';
 $ps-mobile-portrait: 'only screen and (max-width: #{$ps-breakpoint-mobile}) and (orientation: portrait)';
 $ps-mobile-landscape: 'only screen and (max-width: #{$ps-breakpoint-mobile-landscape}) and (orientation: landscape)';

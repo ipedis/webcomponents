@@ -8,7 +8,8 @@ export default defineConfig({
   workers: process.env['CI'] ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:4201',
+    // With the trailing slash, relative paths stay under the app's base href.
+    baseURL: 'http://localhost:4201/webcomponents/',
     trace: 'on-first-retry',
   },
   timeout: 45000,
@@ -22,7 +23,7 @@ export default defineConfig({
 
   webServer: {
     command: 'npx nx serve demo --port 4201 --host localhost',
-    url: 'http://localhost:4201',
+    url: 'http://localhost:4201/webcomponents/',
     reuseExistingServer: !process.env['CI'],
     timeout: 120 * 1000,
     stdout: 'pipe',

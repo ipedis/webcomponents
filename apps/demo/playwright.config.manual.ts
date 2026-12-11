@@ -10,7 +10,8 @@ export default defineConfig({
   workers: process.env['CI'] ? 1 : undefined,
   reporter: 'html',
   use: {
-    baseURL: 'http://localhost:4200',
+    // With the trailing slash, relative paths stay under the app's base href.
+    baseURL: 'http://localhost:4200/webcomponents/',
     trace: 'on-first-retry',
   },
 
